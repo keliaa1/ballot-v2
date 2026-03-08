@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+ "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+ "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="org.example.ballote.model">
+    <class name="User" table="users">
+        <id name="id" column="id">
+            <generator class="identity"/>
+        </id>
+        <property name="email" column="email" unique="true" not-null="true"/>
+        <property name="passwordHash" column="password_hash" not-null="true"/>
+        <property name="role" column="role" not-null="true"/>
+
+        <set name="ownedOrganizations" inverse="true" cascade="all">
+            <key column="owner_id"/>
+            <one-to-many class="Organization"/>
+        </set>
+
+        <set name="joinedOrganizations" table="organization_members" cascade="save-update">
+            <key column="user_id"/>
+            <many-to-many column="org_id" class="Organization"/>
+        </set>
+    </class>
+</hibernate-mapping>

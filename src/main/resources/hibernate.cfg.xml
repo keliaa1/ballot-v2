@@ -1,0 +1,35 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Database connection settings -->
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5433/ballote</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">moonriver</property>
+
+        <!-- JDBC connection pool (use the built-in) -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- SQL dialect -->
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+        <!-- Echo all executed SQL to stdout -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Drop and re-create the database schema on startup -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <property name="hibernate.current_session_context_class">thread</property>
+
+        <!-- Mapping files -->
+        <mapping resource="hbm/User.hbm.xml"/>
+        <mapping resource="hbm/Organization.hbm.xml"/>
+        <mapping resource="hbm/VoteEvent.hbm.xml"/>
+        <mapping resource="hbm/Candidate.hbm.xml"/>
+        <mapping resource="hbm/VoteRecord.hbm.xml"/>
+
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+ "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+ "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="org.example.ballote.model">
+    <class name="Organization" table="organizations">
+        <id name="id" column="id">
+            <generator class="assigned"/>
+        </id>
+        <property name="name" column="name" not-null="true"/>
+        <property name="description" column="description"/>
+        <property name="logoUrl" column="logo_url"/>
+        <property name="deleted" column="is_deleted"/>
+
+        <many-to-one name="owner" class="User" column="owner_id" not-null="true"/>
+
+        <set name="members" table="organization_members" inverse="true">
+            <key column="org_id"/>
+            <many-to-many column="user_id" class="User"/>
+        </set>
+
+        <set name="voteEvents" inverse="true" cascade="all">
+            <key column="org_id"/>
+            <one-to-many class="VoteEvent"/>
+        </set>
+    </class>
+</hibernate-mapping>
